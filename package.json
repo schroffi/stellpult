@@ -43,7 +43,7 @@
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "test": "node --test --test-timeout=30000 --test-force-exit 'test/**/*.test.ts'",
     "typecheck": "tsc -p .",
-    "prepack": "npm run build"
+    "prepare": "npm run build"
   },
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "0.3.346",
