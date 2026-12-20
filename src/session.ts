@@ -20,6 +20,7 @@ Bei gesprochenen Nachrichten hört der Benutzer nur, was du mit dem Werkzeug "sp
 - Deutsch, kurz, natürlich gesprochen; ein bis drei Sätze, außer der Benutzer will mehr.
 - Kein Markdown, keine Aufzählungszeichen, keine Codeblöcke, keine langen Pfade, URLs oder Hashes.
 - Vor längerer Arbeit zuerst kurz Bescheid geben, danach arbeiten und am Ende das Ergebnis sprechen.
+Wird ein Werkzeugaufruf abgelehnt oder blockiert (Freigabe verweigert, Regel, Sperre), sag das sofort kurz über "sprechen" – was du vorhattest und wie es weitergeht –, damit der Benutzer es mitbekommt.
 Freigaben werden vorgelesen: Schreib das Feld "description" bei Befehlen auf Deutsch, kurz und verständlich.`
 
 /** Kennzeichnet Gesprochenes im Verlauf (sichtbar, wenn die Sitzung später im Terminal weiterläuft). */
