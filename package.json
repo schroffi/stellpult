@@ -1,0 +1,56 @@
+{
+  "name": "stellpult",
+  "version": "0.1.0",
+  "description": "Mit Claude Code sprechen: verbindet Claude-Code-Sitzungen mit der Stellpult-App – dieselbe Sitzung per Stimme und im Terminal",
+  "keywords": [
+    "claude",
+    "claude-code",
+    "voice",
+    "sprache",
+    "agent"
+  ],
+  "homepage": "https://stellpult.eu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/schroffi/stellpult.git"
+  },
+  "bugs": "https://github.com/schroffi/stellpult/issues",
+  "license": "Apache-2.0",
+  "author": "Paul Schroffenegger <hallo@stellpult.eu>",
+  "type": "module",
+  "bin": {
+    "stellpult": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "install.sh",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "scripts": {
+    "start": "node src/cli.ts connector",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "test": "node --test --test-timeout=30000 --test-force-exit 'test/**/*.test.ts'",
+    "typecheck": "tsc -p .",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.346",
+    "qrcode": "1.5.4",
+    "ws": "8.23.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/ws": "^8.18.2",
+    "typescript": "^5.9.3"
+  }
+}

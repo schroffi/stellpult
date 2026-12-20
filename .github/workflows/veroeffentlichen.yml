@@ -1,0 +1,26 @@
+# Veröffentlicht das Paket bei npm, sobald ein Tag v* (z. B. v0.1.1) gepusht wird.
+# Ohne npm-Token: npm vertraut diesem Workflow (Trusted Publishing, auf npmjs.com einmal einrichten) und hängt
+# automatisch einen Herkunftsnachweis an (Provenance): Jeder kann prüfen, dass das Paket aus genau diesem Commit gebaut wurde.
+name: Veröffentlichen
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Version im Tag und in package.json gleich?
+        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm publish --access public
